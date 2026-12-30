@@ -1,9 +1,12 @@
 ---
 // A button that doubles its size while you press it, only with a CSS function. Its padding and corners are in em, so
 // they grow with the text. The styles are inline so that no build step touches @function.
+// Where the browser has no CSS functions, a note says so and the button sits in a drawn Chrome window, where plain
+// CSS gives it the size the function would give (48px), so the example works in any browser.
 ---
 <figure class="grow">
-  <div><button type="button">Grow</button></div>
+  <p class="simnote" hidden>Your browser doesn’t support CSS functions yet, so this is a simulation of what Chrome 159 does.</p>
+  <div class="simwin"><div class="simbar" hidden><i></i><i></i><i></i><span>Chrome 159 · simulation</span></div><div class="stage"><button type="button">Grow</button></div></div>
   <figcaption>press the button and it doubles its size</figcaption>
   <pre><code><b class="key">@function</b> <b class="fn">--grow</b>(<b class="var">--size</b> <b class="type">&lt;length&gt;</b>) <b class="key">returns</b> <b class="type">&lt;length&gt;</b> {'{'}
   <b class="prop">result</b>: <b class="fn">calc</b>(<b class="fn">var</b>(<b class="var">--size</b>) * <b class="num">2</b>);
@@ -17,13 +20,15 @@
 <style is:inline>
   @function --grow(--size <length>) returns <length> { result: calc(var(--size) * 2); }
 
-  .grow div { display: flex; align-items: center; height: 116px; }
+  .grow .stage { display: flex; align-items: center; height: 116px; }
   .grow button {
     font-family: inherit; font-size: 24px; font-weight: 700; line-height: 1.2;
     padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
     background: #f2b08f; color: #17302f; cursor: pointer;
   }
   .grow button:active { font-size: --grow(24px); }
+  .grow[data-sim] button:active { font-size: 48px; }
+  .grow[data-sim] .stage { height: 132px; }
   .grow figcaption { margin-top: 0; }
   .grow pre { margin: 20px 0 0; }
   .grow code b { font-weight: inherit; }
@@ -34,3 +39,17 @@
   .grow .tag { color: #22863a; }
   @media (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.1s ease-out; } }
 </style>
+<script is:inline>
+  {
+    // --grow(2px) is 4px where CSS functions work; elsewhere the call stays as written.
+    const figure = document.currentScript.previousElementSibling.previousElementSibling;
+    const probe = figure.appendChild(document.createElement('i'));
+    probe.style.setProperty('--probe', '--grow(2px)');
+    const works = getComputedStyle(probe).getPropertyValue('--probe').trim() === '4px';
+    probe.remove();
+    if (!works) {
+      figure.dataset.sim = '';
+      for (const hidden of figure.querySelectorAll('.simnote, .simbar')) hidden.hidden = false;
+    }
+  }
+</script>

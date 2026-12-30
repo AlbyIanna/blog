@@ -1,17 +1,22 @@
 ---
 // Two buttons with a wrong size on press: a mistyped function, and a call inside another call (broken in Chrome).
 // No fallback: the font-size becomes the inherited one, so the buttons shrink. --grow is defined in Grow.astro.
+// Where the browser has no CSS functions, or computes the second call (as Safari does, and Chrome will), a note says
+// so and the buttons sit in a drawn Chrome window, where plain CSS gives them the inherited size as Chrome 159 does.
 ---
 <figure class="broken">
+  <p class="simnote" hidden></p>
+  <div class="simwin"><div class="simbar" hidden><i></i><i></i><i></i><span>Chrome 159 · simulation</span></div><div class="stage">
   <div><span><button type="button" class="typo">Grow</button></span><code><b class="prop">font-size</b>: <b class="fn">--gorw</b>(<b class="num">24px</b>);</code></div>
   <div><span><button type="button" class="nested">Grow</button></span><code><b class="prop">font-size</b>: <b class="fn">--grow</b>(<b class="fn">--grow</b>(<b class="num">24px</b>));</code></div>
+  </div></div>
   <figcaption>press them: instead of growing, they shrink</figcaption>
 </figure>
 
 <style is:inline>
-  .broken div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 76px; }
-  .broken span { flex: 0 0 114px; }
-  .broken div + div { margin-top: 16px; }
+  .broken .stage > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 76px; }
+  .broken .stage span { flex: 0 0 114px; }
+  .broken .stage > div + div { margin-top: 16px; }
   .broken button {
     font-family: inherit; font-size: 24px; font-weight: 700; line-height: 1.2;
     padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
@@ -19,9 +24,30 @@
   }
   .broken .typo:active { font-size: --gorw(24px); }
   .broken .nested:active { font-size: --grow(--grow(24px)); }
-  .broken div > code { flex: 1 1 300px; background: #f7fbfa; color: #17302f; border: 1px solid #c5dfda; padding: 8px 12px; }
+  .broken[data-sim] button:active { font-size: inherit; }
+  .broken .stage > div > code { flex: 1 1 300px; background: #f7fbfa; color: #17302f; border: 1px solid #c5dfda; padding: 8px 12px; }
   .broken code b { font-weight: inherit; }
   .broken .fn { color: #0b6b70; }
   .broken .num, .broken .prop { color: #005cc5; }
   @media (prefers-reduced-motion: no-preference) { .broken button { transition: font-size 0.1s ease-out; } }
 </style>
+<script is:inline>
+  {
+    // Where functions work, --grow(2px) is 4px. Chrome 159 gives no value to the call inside a call; a browser without that bug gives 8px.
+    const figure = document.currentScript.previousElementSibling.previousElementSibling;
+    const probe = figure.appendChild(document.createElement('i'));
+    probe.style.setProperty('--one', '--grow(2px)');
+    probe.style.setProperty('--two', '--grow(--grow(2px))');
+    const style = getComputedStyle(probe);
+    const works = style.getPropertyValue('--one').trim() === '4px';
+    const fixed = style.getPropertyValue('--two').trim() === '8px';
+    probe.remove();
+    if (!works || fixed) {
+      figure.dataset.sim = '';
+      figure.querySelector('.simnote').textContent = works
+        ? 'Your browser gets the second call right, so this is a simulation of what Chrome 159 does.'
+        : 'Your browser doesn’t support CSS functions yet, so this is a simulation of what Chrome 159 does.';
+      for (const hidden of figure.querySelectorAll('.simnote, .simbar')) hidden.hidden = false;
+    }
+  }
+</script>

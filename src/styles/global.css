@@ -52,3 +52,12 @@ figure { margin: 28px 0; }
 /* or "--grow" breaks after its dashes */
 :is(p, li) > code { white-space: nowrap; }
 figcaption { color: var(--soft); font-size: 15px; margin-top: 10px; }
+
+/* A live example shown as a simulation (Grow.astro, Broken.astro): a note and a drawn browser window around it. */
+.simnote { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
+[data-sim] .simwin { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+[data-sim] .stage { padding: 8px 16px; }
+.simbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.simbar[hidden] { display: none; }
+.simbar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.simbar span { margin-left: 8px; flex: 1; padding: 2px 12px; border-radius: 99px; background: var(--bg); color: var(--soft); font-size: 13px; }
