@@ -1,0 +1,9 @@
+---
+import art from './hero.svg?raw';
+---
+<div class="hero" role="img" aria-label="Alberto falls through space with a VR headset on, next to a handheld console, a browser window and a laptop" set:html={art} />
+
+<style>
+  .hero { height: clamp(230px, 36vw, 430px); background: #2F545B; }
+  .hero :global(svg) { display: block; width: 100%; height: 100%; }
+</style>
