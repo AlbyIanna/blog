@@ -3,12 +3,13 @@
 // No fallback: the font-size becomes the inherited one, so the buttons shrink. --grow is defined in Grow.astro.
 ---
 <figure class="broken">
-  <div><button type="button" class="typo">Grow</button><code><b class="prop">font-size</b>: <b class="fn">--gorw</b>(<b class="num">24px</b>);</code></div>
-  <div><button type="button" class="nested">Grow</button><code><b class="prop">font-size</b>: <b class="fn">--grow</b>(<b class="fn">--grow</b>(<b class="num">24px</b>));</code></div>
+  <div><span><button type="button" class="typo">Grow</button></span><code><b class="prop">font-size</b>: <b class="fn">--gorw</b>(<b class="num">24px</b>);</code></div>
+  <div><span><button type="button" class="nested">Grow</button></span><code><b class="prop">font-size</b>: <b class="fn">--grow</b>(<b class="fn">--grow</b>(<b class="num">24px</b>));</code></div>
 </figure>
 
 <style is:inline>
-  .broken div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; min-height: 76px; }
+  .broken div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 76px; }
+  .broken span { flex: 0 0 114px; }
   .broken div + div { margin-top: 16px; }
   .broken button {
     font-family: inherit; font-size: 24px; font-weight: 700; line-height: 1.2;
@@ -17,7 +18,7 @@
   }
   .broken .typo:active { font-size: --gorw(24px); }
   .broken .nested:active { font-size: --grow(--grow(24px)); }
-  .broken div > code { margin-left: auto; width: min(100%, 24em); background: #f7fbfa; color: #17302f; border: 1px solid #c5dfda; padding: 8px 12px; }
+  .broken div > code { flex: 1 1 300px; background: #f7fbfa; color: #17302f; border: 1px solid #c5dfda; padding: 8px 12px; }
   .broken code b { font-weight: inherit; }
   .broken .fn { color: #0b6b70; }
   .broken .num, .broken .prop { color: #005cc5; }
