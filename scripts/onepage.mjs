@@ -36,6 +36,8 @@ ${styles}</head><body>${nav}${mains.join('\n')}${foot}
     const pages = [...document.querySelectorAll('[data-page]')];
     const open = pages.find((p) => p.dataset.page === location.hash.slice(1)) ?? pages[0];
     for (const p of pages) p.hidden = p !== open;
+    // the About page has no footer on the site
+    document.querySelector('footer').hidden = open.dataset.page === 'about';
     scrollTo(0, 0);
   };
   addEventListener('hashchange', show);
