@@ -1,16 +1,32 @@
 ---
-// What Vitest prints when the test calls --gorw instead of --grow.
+// A terminal window with what Vitest prints when the test calls --gorw instead of --grow.
 ---
-<pre class="terminal"><code><b class="dim">$</b> npx vitest run
+<figure class="terminal">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
+  <pre><code><b class="dim">$</b> npx vitest run
 
 <b class="fail"> FAIL </b> |chromium| functions.test.ts &gt; doubles a length
-<b class="err">Error: --gorw(100px): there is no @function --gorw. The stylesheet defines: --grow</b></code></pre>
+<b class="err">Error: --gorw(100px): there is no @function --gorw. The stylesheet defines: --grow</b>
+
+<b class="soft"> Test Files</b>  <b class="err">1 failed</b> (1)
+<b class="soft">      Tests</b>  <b class="err">1 failed</b> (1)
+
+<b class="dim">$</b> <b class="cursor"> </b></code></pre>
+</figure>
 
 <style is:inline>
-  pre.terminal { background: #10292b !important; color: #eef6f4; border-color: #2f5557; white-space: pre-wrap; }
+  .terminal { border-radius: 12px; overflow: hidden; background: #10292b; border: 1px solid #2f5557; box-shadow: 0 10px 28px rgb(16 41 43 / 0.22); }
+  .terminal .bar { position: relative; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #21474a; }
+  .terminal i { width: 12px; height: 12px; border-radius: 50%; background: #e9755f; }
+  .terminal i:nth-child(2) { background: #f2c26b; }
+  .terminal i:nth-child(3) { background: #6cc49a; }
+  .terminal .bar span { position: absolute; inset: 0; display: grid; place-items: center; color: #cfe3e0; font-size: 14px; }
+  .terminal pre { margin: 0; border: 0; border-radius: 0; background: none !important; color: #eef6f4; white-space: pre-wrap; }
   .terminal code { overflow-wrap: break-word; }
   .terminal b { font-weight: inherit; }
   .terminal .dim { color: #8fdcd4; }
-  .terminal .fail { background: #d9704a; color: #10292b; font-weight: 700; }
+  .terminal .soft { color: #9dbab6; }
+  .terminal .fail { background: #e9755f; color: #10292b; font-weight: 700; }
   .terminal .err { color: #f2b08f; }
+  .terminal .cursor { background: #eef6f4; }
 </style>
