@@ -1,0 +1,16 @@
+---
+// What Vitest prints when the test calls --gorw instead of --grow.
+---
+<pre class="terminal"><code><b class="dim">$</b> npx vitest run
+
+<b class="fail"> FAIL </b> |chromium| functions.test.ts &gt; doubles a length
+<b class="err">Error: --gorw(100px): there is no @function --gorw. The stylesheet defines: --grow</b></code></pre>
+
+<style is:inline>
+  pre.terminal { background: #10292b !important; color: #eef6f4; border-color: #2f5557; white-space: pre-wrap; }
+  .terminal code { overflow-wrap: break-word; }
+  .terminal b { font-weight: inherit; }
+  .terminal .dim { color: #8fdcd4; }
+  .terminal .fail { background: #d9704a; color: #10292b; font-weight: 700; }
+  .terminal .err { color: #f2b08f; }
+</style>

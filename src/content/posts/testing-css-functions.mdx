@@ -9,6 +9,7 @@ import Grow from '../../components/Grow.astro';
 import Lines from '../../components/Lines.astro';
 import Machines from '../../components/Machines.astro';
 import NestedCalls from '../../components/NestedCalls.astro';
+import Terminal from '../../components/Terminal.astro';
 
 <Lines n={3} />
 
@@ -37,6 +38,10 @@ test('doubles a length', () => {
   expect('--grow(100px)').toComputeTo('200px');
 });
 ```
+
+<Lines n={1} />
+
+<Terminal />
 
 <Lines n={3} />
 
