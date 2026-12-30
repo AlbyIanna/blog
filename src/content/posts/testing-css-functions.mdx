@@ -36,8 +36,8 @@ import NestedCalls from '../../components/NestedCalls.astro';
 <Lines n={2} />
 
 ```ts
-test('grows a length by 10%', () => {
-  expect('--grow(100px)').toComputeTo('110px');
+test('doubles a length', () => {
+  expect('--grow(100px)').toComputeTo('200px');
 });
 ```
 

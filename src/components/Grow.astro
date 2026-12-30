@@ -1,11 +1,11 @@
 ---
-// A button that gets 10% bigger while you press it, only with a CSS function. Its padding and corners are in em, so
+// A button that doubles its size while you press it, only with a CSS function. Its padding and corners are in em, so
 // they grow with the text. The styles are inline so that no build step touches @function.
 ---
 <figure class="grow">
   <div><button type="button">Grow</button></div>
   <pre><code><b class="key">@function</b> <b class="fn">--grow</b>(<b class="var">--size</b> <b class="type">&lt;length&gt;</b>) <b class="key">returns</b> <b class="type">&lt;length&gt;</b> {'{'}
-  <b class="prop">result</b>: <b class="fn">calc</b>(<b class="fn">var</b>(<b class="var">--size</b>) * <b class="num">1.1</b>);
+  <b class="prop">result</b>: <b class="fn">calc</b>(<b class="fn">var</b>(<b class="var">--size</b>) * <b class="num">2</b>);
 {'}'}
 
 <b class="tag">button</b> {'{'}
@@ -19,9 +19,9 @@
 </figure>
 
 <style is:inline>
-  @function --grow(--size <length>) returns <length> { result: calc(var(--size) * 1.1); }
+  @function --grow(--size <length>) returns <length> { result: calc(var(--size) * 2); }
 
-  .grow div { display: flex; align-items: center; height: 64px; }
+  .grow div { display: flex; align-items: center; height: 116px; }
   .grow button {
     font-family: inherit; font-size: 24px; font-weight: 700; line-height: 1.2;
     padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
