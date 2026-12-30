@@ -1,0 +1,38 @@
+---
+// Two calls measured by the reader's browser. The styles are inline so that no build step touches @function.
+// --grow is defined in Grow.astro.
+const rows = [
+  ['one', '--grow(24px)', 48],
+  ['same', '--grow(--grow(24px))', 96],
+];
+---
+<figure class="calls">
+  {rows.map(([id, call, value]) => (
+    <div class="row">
+      <div class="label"><code>{call}</code><output data-expected={`${value}px`} /></div>
+      <div class="track" style={`--expected: ${value}`}><div class={`bar ${id}`} /></div>
+    </div>
+  ))}
+</figure>
+
+<style is:inline>
+  .calls { background: var(--panel); border-radius: 12px; padding: 14px 16px 2px; max-width: 440px; margin-inline: auto; font-size: 15px; }
+  .calls .row { margin-bottom: 12px; }
+  .calls .label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; margin-bottom: 4px; }
+  .calls .row code { background: none; padding: 0; white-space: nowrap; }
+  .calls output { font-weight: 700; }
+  .calls .track { height: 18px; width: calc(var(--expected) / 96 * 100%); border: 2px dashed var(--soft); border-radius: 5px; }
+  .calls .bar { height: 100%; background: #d9704a; border-radius: 3px; }
+  .calls .one { --value: --grow(24px); }
+  .calls .same { --value: --grow(--grow(24px)); }
+</style>
+<script is:inline>
+  for (const row of document.querySelectorAll('.calls .row')) {
+    const bar = row.querySelector('.bar');
+    const out = row.querySelector('output');
+    const value = getComputedStyle(bar).getPropertyValue('--value').trim();
+    const known = /^[\d.]+px$/.test(value);
+    bar.style.width = known ? `${(parseFloat(value) / parseFloat(out.dataset.expected)) * 100}%` : '0';
+    out.textContent = known ? value : value ? 'not supported here' : `no value, should be ${out.dataset.expected}`;
+  }
+</script>
