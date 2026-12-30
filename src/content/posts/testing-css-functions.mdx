@@ -33,6 +33,10 @@ import Terminal from '../../components/Terminal.astro';
 <Lines n={2} />
 
 ```ts
+import { expect, test } from 'vitest';
+import 'cascadest';
+import './functions.css';
+
 test('doubles a length', () => {
   expect('--grow(100px)').toComputeTo('200px');
 });
