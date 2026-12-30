@@ -2,7 +2,7 @@
 const machines = [210, 440];
 ---
 <figure>
-  <svg viewBox="0 0 720 400" role="img" aria-label="Top: the number 1 goes through a machine and becomes 2, then through it again and becomes 3. Bottom: the machine is marked as in use, so the ticket for the inner call is turned away." fill="none" stroke="#17302f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, Menlo, monospace" font-size="15">
+  <svg viewBox="0 0 720 400" role="img" aria-label="Top: 24px goes through the machine and becomes 48px, then through it again and becomes 96px. Bottom: the machine is marked as in use, so the ticket for the inner call is turned away." fill="none" stroke="#17302f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, Menlo, monospace" font-size="15">
     <rect width="720" height="400" rx="16" fill="#a9dad6" stroke="none" />
     <path d="M0 196h720v188a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#f9d5b5" stroke="none" />
     <g font-family="'Figtree Variable', sans-serif" font-weight="700" stroke="none" fill="#17302f"><text x="24" y="34">What should happen</text><text x="24" y="230">What Chrome does</text></g>
@@ -11,21 +11,21 @@ const machines = [210, 440];
     {machines.map((x) => (
       <g>
         <path d={`M${x} 144v-68h98v68z`} fill="#1f7a7a" /><path d={`M${x + 98} 144l16-10v-68l-16 10z`} fill="#13585a" /><path d={`M${x} 76l16-10h98l-16 10z`} fill="#3c9a97" />
-        <path d={`M${x + 8} 88h82v28h-82z`} fill="#fff" /><text x={x + 49} y="107" text-anchor="middle" stroke="none" fill="#17302f" font-size="13">--plus-one</text>
+        <path d={`M${x + 8} 88h82v28h-82z`} fill="#fff" /><text x={x + 49} y="107" text-anchor="middle" stroke="none" fill="#17302f" font-size="15">--grow</text>
         <circle cx={x + 82} cy="130" r="5" fill="#fff6ea" /><path d={`M${x + 12} 130h44`} stroke="#fff6ea" />
       </g>
     ))}
-    {[[92, 1], [352, 2], [596, 3]].map(([x, n]) => (
-      <g><path d={`M${x} 144v-42h42v42z`} fill="#fff6ea" /><path d={`M${x + 42} 144l10-7v-42l-10 7zM${x} 102l10-7h42l-10 7z`} fill="#f9d5b5" /><text x={x + 21} y="131" text-anchor="middle" stroke="none" fill="#17302f" font-size="22" font-weight="700">{n}</text></g>
+    {[[92, '24px'], [352, '48px'], [596, '96px']].map(([x, n]) => (
+      <g><path d={`M${x} 144v-42h42v42z`} fill="#fff6ea" /><path d={`M${x + 42} 144l10-7v-42l-10 7zM${x} 102l10-7h42l-10 7z`} fill="#f9d5b5" /><text x={x + 21} y="128" text-anchor="middle" stroke="none" fill="#17302f" font-size="14" font-weight="700">{n}</text></g>
     ))}
     <path d="M154 122h34m-9-8 9 8-9 8" />
     <path d="M412 122h16m-7-7 7 7-7 7M566 122h18m-7-7 7 7-7 7" />
 
     <path d="M40 360h640" stroke-width="8" /><path d="M60 360v20M660 360v20" stroke-width="5" />
     <path d="M400 356v-86h128v86z" fill="#1f7a7a" /><path d="M528 356l20-12v-86l-20 12z" fill="#13585a" /><path d="M400 270l20-12h128l-20 12z" fill="#3c9a97" />
-    <path d="M412 304h104v32h-104z" fill="#fff" /><text x="464" y="325" text-anchor="middle" stroke="none" fill="#17302f">--plus-one</text>
+    <path d="M412 304h104v32h-104z" fill="#fff" /><text x="464" y="325" text-anchor="middle" stroke="none" fill="#17302f">--grow</text>
     <path d="M436 270v-12M500 270v-12" /><path d="M416 226h104v34h-104z" fill="#d9704a" /><text x="468" y="249" text-anchor="middle" stroke="none" fill="#fff" font-weight="700">in use</text>
-    <path d="M150 350v-52h150v14a10 10 0 0 0 0 20v18h-150v-18a10 10 0 0 0 0-20v-14z" fill="#fff6ea" /><text x="225" y="329" text-anchor="middle" stroke="none" fill="#17302f">--plus-one(1)</text>
+    <path d="M150 350v-52h150v14a10 10 0 0 0 0 20v18h-150v-18a10 10 0 0 0 0-20v-14z" fill="#fff6ea" /><text x="225" y="329" text-anchor="middle" stroke="none" fill="#17302f">--grow(24px)</text>
     <path d="M312 324h66c22 0 22-46-6-46h-54m12-10-12 10 12 10" stroke="#d9704a" stroke-width="5" />
     <path d="M604 356v-42h42v42z" stroke-dasharray="6 6" /><text x="625" y="342" text-anchor="middle" stroke="none" fill="#17302f" font-size="20">?</text>
   </svg>
