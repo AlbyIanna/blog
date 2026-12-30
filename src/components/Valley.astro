@@ -1,0 +1,26 @@
+---
+const trees = [[90, 330, 1], [150, 344, 0.7], [470, 322, 0.9], [905, 330, 1.1], [1120, 336, 0.8], [1170, 350, 1.1]];
+---
+<svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none" stroke="#17302f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="1200" height="430" fill="#a9dad6" stroke="none" />
+  <circle cx="905" cy="104" r="46" fill="#fff6ea" stroke="none" />
+  <path d="M0 260c120-110 250-130 380-40c120-130 300-140 430 0c120-90 270-90 390 20v190H0z" fill="#8cc9c5" stroke="none" />
+  <path d="M0 310c160-70 330-60 470-10c180-80 420-80 730 10v120H0z" fill="#f9d5b5" stroke="none" />
+  <path d="M0 356c240-46 420-30 600-22c200 8 400-30 600 4v92H0z" fill="#3c9a97" stroke="none" />
+  {trees.map(([x, y, k]) => (
+    <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M0 0v-30" stroke-width="5" /><path d="M0-100c22 0 30 26 28 46c0 22-14 30-28 30s-28-8-28-30c-2-20 6-46 28-46z" fill="#1f7a7a" /></g>
+  ))}
+  <g>
+    <path d="M230 356v-104l60-54 60 54v104z" fill="#fff6ea" /><path d="M350 356v-104l106-14v98z" fill="#f9d5b5" /><path d="M290 198l116-16 66 54-122 18z" fill="#d9704a" /><path d="M290 198l-72 64" stroke-width="7" />
+    <path d="M268 356v-62h44v62z" fill="#1f7a7a" /><path d="M378 306v-38l50-7v38z" fill="#a9dad6" /><path d="M403 303v-38" />
+  </g>
+  <g>
+    <path d="M560 316h210l30-22H596z" fill="#a9714b" /><path d="M574 316v64M756 316v64M792 298v58" stroke-width="7" />
+    <path d="M622 222h112v78H622z" fill="#1f7a7a" /><path d="M632 232h92v58h-92z" fill="#fff" /><path d="M668 246c-10 0-6 12-14 15c8 3 4 15 14 15M690 246c10 0 6 12 14 15c-8 3-4 15-14 15" stroke="#d9704a" stroke-width="4" /><path d="M606 312l16-12h112l16 12z" fill="#a9dad6" />
+  </g>
+  <g>
+    <path d="M976 384c0-22 6-30 6-30h96s6 8 6 30z" fill="#a9714b" /><ellipse cx="1030" cy="354" rx="50" ry="11" fill="#f9d5b5" />
+    <path d="M982 318c-8-40 100-40 98-2" stroke="#1f7a7a" stroke-width="9" /><path d="M980 308h98c10 0 14 8 12 22l-4 16c-2 6-8 8-14 8h-24c-8 0-10-14-20-14s-12 14-20 14h-22c-8 0-12-4-14-12l-4-18c-2-10 4-16 12-16z" fill="#fff" /><circle cx="1002" cy="328" r="5" fill="#17302f" /><circle cx="1058" cy="328" r="5" fill="#17302f" />
+  </g>
+  <g><path d="M840 170l86-22-48 52-8-22z" fill="#fff" /><path d="M870 178l56-30-62 26" fill="#f9d5b5" /><path d="M770 236c26-6 48-18 66-44" stroke-dasharray="4 10" /></g>
+</svg>

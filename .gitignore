@@ -1,0 +1,24 @@
+# This file must stand on its own: the container's root .gitignore stays
+# behind when the experiment is promoted (`scripts/promote.sh <name> --check`
+# verifies it).
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build output — keep the lines your stack needs
+node_modules/
+dist/
+.astro/
+build/
+target/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS and editor noise
+.DS_Store
+.idea/
+*.swp
