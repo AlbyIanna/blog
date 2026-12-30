@@ -29,8 +29,8 @@ out of the build. `<Lines n={3} />` stands where text is still to be written.
 
 ## Local state
 
-- `SITE`: the address of the site, for the feed and the canonical links. Without
-  it they say `https://example.com`, so set it before publishing.
+- The domain, `albyianna.dev`, is on Porkbun. `site` in `astro.config.mjs` holds it,
+  for the feed and the canonical links.
 
 ## Bricks
 
