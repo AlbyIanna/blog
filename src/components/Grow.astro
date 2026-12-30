@@ -1,34 +1,33 @@
 ---
-// A button that gets 0.1% bigger at every click, with a CSS function. The call in the code below it follows the clicks.
+// A button that gets 10% bigger at every click, with a CSS function. The call in the code above it follows the clicks.
 // The styles are inline so that no build step touches @function.
 ---
 <figure class="grow">
-  <div class="stage"><button type="button">Grow</button></div>
   <pre><code>{`@function --grow(--size <length>) returns <length> {
-  result: calc(var(--size) * 1.001);
+  result: calc(var(--size) * 1.1);
 }
 
 button {
   font-size: `}<mark>14px;</mark>{`
 }`}</code></pre>
+  <button type="button">Grow</button>
   <p role="status"></p>
 </figure>
 
 <style is:inline>
-  @function --grow(--size <length>) returns <length> { result: calc(var(--size) * 1.001); }
+  @function --grow(--size <length>) returns <length> { result: calc(var(--size) * 1.1); }
 
-  .grow { background: var(--panel); border-radius: 16px; padding: 20px; }
-  .grow .stage { display: grid; place-items: center; min-height: 130px; overflow: clip; }
+  .grow { overflow: clip; overflow-clip-margin: 6px; }
   .grow button {
+    display: block;
     font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.2;
     padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
     background: #f2b08f; color: #17302f; cursor: pointer;
   }
-  .grow pre { margin: 16px 0 0; }
+  .grow pre { margin: 0 0 20px; }
   .grow mark { background: #f9d5b5; color: inherit; border-radius: 4px; padding: 1px 4px; }
   .grow p { margin: 10px 0 0; font-size: 15px; }
   .grow p:empty { display: none; }
-  @media (width < 480px) { .grow { padding: 14px; } .grow pre { padding: 14px 12px; } .grow pre code { font-size: 12px; } }
   @media (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.25s ease-out; } }
 </style>
 <script is:inline>
@@ -48,7 +47,7 @@ button {
     };
     button.addEventListener('click', () => {
       const value = `--grow(${size}px)`;
-      const next = Math.round(size * 1001) / 1000;
+      const next = Math.round(size * 1100) / 1000;
       if (Math.abs(compute(value) - next) > 0.01) {
         demo.querySelector('p').textContent = 'Your browser doesn’t support CSS functions yet, so the button stays as it is.';
         return;
