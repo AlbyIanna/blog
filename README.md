@@ -7,7 +7,8 @@
 
 Alberto's blog, in English, about the experiments: a static site made with
 [Astro](https://astro.build/). It has a first page with the posts, a page for
-each post, an about page and an RSS feed. It is not online.
+each post, an about page and an RSS feed. It is online at
+https://blog.albyianna.dev (Netlify).
 
 ## Question / hypothesis
 
@@ -29,7 +30,7 @@ out of the build. `<Lines n={3} />` stands where text is still to be written.
 
 ## Local state
 
-- The domain, `albyianna.dev`, is on Porkbun. `site` in `astro.config.mjs` holds it,
+- The domain, `albyianna.dev`, is on Porkbun; the blog lives at `blog.albyianna.dev`. `site` in `astro.config.mjs` holds it,
   for the feed and the canonical links.
 
 ## Bricks

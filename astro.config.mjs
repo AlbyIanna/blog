@@ -8,7 +8,7 @@ const theme = { ...light, name: 'blog-light', colorReplacements: { '#6f42c1': '#
 
 export default defineConfig({
   // The feed and the canonical links use it.
-  site: 'https://albyianna.dev',
+  site: 'https://blog.albyianna.dev',
   integrations: [mdx()],
   build: { inlineStylesheets: 'always' },
   markdown: { shikiConfig: { theme } },
