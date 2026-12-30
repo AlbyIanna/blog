@@ -1,8 +1,9 @@
 ---
-// A button that gets 10% bigger at every click, with a CSS function. The call in the code above it follows the clicks.
+// A button that gets 10% bigger at every click, with a CSS function. The call in the code below it follows the clicks.
 // The styles are inline so that no build step touches @function.
 ---
 <figure class="grow">
+  <button type="button">Grow</button>
   <pre><code>{`@function --grow(--size <length>) returns <length> {
   result: calc(var(--size) * 1.1);
 }
@@ -10,7 +11,6 @@
 button {
   font-size: `}<mark>14px;</mark>{`
 }`}</code></pre>
-  <button type="button">Grow</button>
   <p role="status"></p>
 </figure>
 
@@ -24,7 +24,7 @@ button {
     padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
     background: #f2b08f; color: #17302f; cursor: pointer;
   }
-  .grow pre { margin: 0 0 20px; }
+  .grow pre { margin: 20px 0 0; }
   .grow mark { background: #f9d5b5; color: inherit; border-radius: 4px; padding: 1px 4px; }
   .grow p { margin: 10px 0 0; font-size: 15px; }
   .grow p:empty { display: none; }
