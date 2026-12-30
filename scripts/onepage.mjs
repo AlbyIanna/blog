@@ -13,7 +13,7 @@ const link = (html) =>
     .replace(/href="\/posts\/([^"/]+)\/"/g, 'href="#post-$1"')
     .replace(/href="\/about\/"/g, 'href="#about"')
     .replace(/href="\/"/g, 'href="#home"')
-    .replace(/<a href="\/rss\.xml">(.*?)<\/a>/g, '<span title="Only on the real site">$1</span>')
+    .replace(/<a href="\/rss\.xml">(.*?)<\/a>/g, '<a href="https://blog.albyianna.dev/rss.xml" target="_blank" rel="noopener">$1</a>')
     // the form sends only on the real site
     .replace('<button type="submit">Send</button>', '<button type="submit" disabled title="Only on the real site">Send</button> <small>The form sends only on the real site.</small>');
 const mains = Object.entries(pages).map(([id, file]) => {
