@@ -1,5 +1,5 @@
 ---
-// A button that gets 10% bigger while you hover it, only with a CSS function. Its padding and corners are in em, so
+// A button that gets 10% bigger while you press it, only with a CSS function. Its padding and corners are in em, so
 // they grow with the text. The styles are inline so that no build step touches @function.
 ---
 <figure class="grow">
@@ -13,7 +13,7 @@
   <b class="prop">padding</b>: <b class="num">0.6em 1.1em</b>;
 {'}'}
 
-<b class="tag">button</b>:<b class="fn">hover</b> {'{'}
+<b class="tag">button</b>:<b class="fn">active</b> {'{'}
   <b class="prop">font-size</b>: <b class="fn">--grow</b>(<b class="num">24px</b>);
 {'}'}</code></pre>
 </figure>
@@ -27,7 +27,7 @@
     padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
     background: #f2b08f; color: #17302f; cursor: pointer;
   }
-  .grow button:is(:hover, :focus-visible, :active) { font-size: --grow(24px); }
+  .grow button:active { font-size: --grow(24px); }
   .grow pre { margin: 20px 0 0; }
   .grow code b { font-weight: inherit; }
   .grow .key { color: #d73a49; }
@@ -35,5 +35,5 @@
   .grow .var { color: #a04100; }
   .grow .type, .grow .num, .grow .prop { color: #005cc5; }
   .grow .tag { color: #22863a; }
-  @media (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.25s ease-out; } }
+  @media (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.1s ease-out; } }
 </style>
