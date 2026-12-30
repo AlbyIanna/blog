@@ -1,5 +1,5 @@
 ---
-import Placeholder from '../components/Placeholder.astro';
+import Hero from '../components/Hero.astro';
 import Page from '../layouts/Page.astro';
 import { day, posts } from '../posts';
 
@@ -7,7 +7,7 @@ const list = await posts();
 const description = 'Notes on my experiments with CSS, virtual reality and small tools.';
 ---
 <Page title="Alberto Iannaccone" description={description}>
-  <Placeholder />
+  <Hero />
   <div class="wrap">
     <h1 style="margin-top: 32px">Hi, I’m Alberto and I build small experiments on the web</h1>
     <p class="intro">Mostly frontend, but also AI, VR, game design, tooling and whatever comes to mind.</p>
