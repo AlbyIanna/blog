@@ -1,0 +1,68 @@
+---
+// A button that doubles its own size with a CSS function. The call in the code below it follows the clicks.
+// The styles are inline so that no build step touches @function.
+---
+<figure class="grow">
+  <div class="stage"><button type="button">Grow</button></div>
+  <pre><code>{`@function --grow(--size <length>) returns <length> {
+  result: calc(var(--size) * 2);
+}
+
+button {
+  font-size: `}<mark>14px;</mark>{`
+}`}</code></pre>
+  <p role="status"></p>
+</figure>
+
+<style is:inline>
+  @function --grow(--size <length>) returns <length> { result: calc(var(--size) * 2); }
+
+  .grow { background: var(--panel); border-radius: 16px; padding: 20px; }
+  .grow .stage { display: grid; place-items: center; height: 170px; }
+  .grow button {
+    font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.2;
+    padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
+    background: #f2b08f; color: #17302f; cursor: pointer;
+  }
+  .grow pre { margin: 16px 0 0; }
+  .grow mark { background: #f9d5b5; color: inherit; border-radius: 4px; padding: 1px 4px; }
+  .grow p { margin: 10px 0 0; font-size: 15px; }
+  .grow p:empty { display: none; }
+  @media (width < 480px) { .grow { padding: 14px; } .grow pre { padding: 14px 12px; } .grow pre code { font-size: 12px; } }
+  @media (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.25s ease-out; } }
+</style>
+<script is:inline>
+  for (const demo of document.querySelectorAll('.grow')) {
+    const button = demo.querySelector('button');
+    const call = demo.querySelector('mark');
+    const start = 14;
+    let size = start;
+    // Read on an element without a transition, which would give the size it is leaving.
+    const compute = (value) => {
+      const probe = document.createElement('span');
+      demo.append(probe);
+      probe.style.fontSize = '1px';
+      probe.style.setProperty('font-size', value);
+      const result = parseFloat(getComputedStyle(probe).fontSize);
+      probe.remove();
+      return result;
+    };
+    button.addEventListener('click', () => {
+      if (size >= start * 4) {
+        size = start;
+        button.style.fontSize = '';
+        call.textContent = `${start}px;`;
+      } else {
+        const value = `--grow(${size}px)`;
+        if (compute(value) !== size * 2) {
+          demo.querySelector('p').textContent = 'Your browser doesn’t support CSS functions yet, so the button stays as it is.';
+          return;
+        }
+        button.style.fontSize = value;
+        size *= 2;
+        call.textContent = `${value}; /* ${size}px */`;
+      }
+      button.textContent = size >= start * 4 ? 'Reset' : 'Grow';
+    });
+  }
+</script>

@@ -29,7 +29,7 @@ writeFileSync(
   link(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Blog preview</title>
-<meta name="claude:search" content="Preview of a personal blog about CSS, virtual reality and small tools: a first page with a space for a picture, an about page and the outline of a first post on building an npm package to test CSS functions, with live bars that show a Chrome bug.">
+<meta name="claude:search" content="Preview of a personal blog about CSS, virtual reality and small tools: a first page with a space for a picture, an about page and the outline of a first post on building an npm package to test CSS functions, with a button that grows and live bars that show a Chrome bug.">
 ${styles}</head><body>${nav}${mains.join('\n')}${foot}
 <script>{
   const show = () => {

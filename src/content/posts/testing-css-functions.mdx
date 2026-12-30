@@ -4,6 +4,7 @@ date: 2026-12-30
 draft: true
 ---
 
+import Grow from '../../components/Grow.astro';
 import Lines from '../../components/Lines.astro';
 import Machines from '../../components/Machines.astro';
 import NestedCalls from '../../components/NestedCalls.astro';
@@ -14,11 +15,7 @@ import NestedCalls from '../../components/NestedCalls.astro';
 
 <Lines n={2} />
 
-```css
-@function --double(--value <length>) returns <length> {
-  result: calc(var(--value) * 2);
-}
-```
+<Grow />
 
 <Lines n={2} />
 
@@ -28,7 +25,7 @@ import NestedCalls from '../../components/NestedCalls.astro';
 
 ```css
 .card {
-  margin-left: --duble(4px); /* a typo: the margin is 0px */
+  margin-left: --gorw(4px); /* a typo: the margin is 0px */
 }
 ```
 
@@ -40,7 +37,7 @@ import NestedCalls from '../../components/NestedCalls.astro';
 
 ```ts
 test('doubles a length', () => {
-  expect('--double(4px)').toComputeTo('8px');
+  expect('--grow(4px)').toComputeTo('8px');
 });
 ```
 
