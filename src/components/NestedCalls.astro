@@ -1,18 +1,19 @@
 ---
-// Two calls measured by the reader's browser. The styles are inline so that no build step touches @function.
-// --grow is defined in Grow.astro.
+// Two calls as Chrome 159 computes them: the first gives its value, the second gives none.
+// It is a fixed example, drawn the same in every browser, so it does not depend on the reader's support for @function.
 const rows = [
-  ['one', '--grow(24px)', 48],
-  ['same', '--grow(--grow(24px))', 96],
+  ['--grow(24px)', 48, '48px', 100],
+  ['--grow(--grow(24px))', 96, 'no value, should be 96px', 0],
 ];
 ---
 <figure class="calls">
-  {rows.map(([id, call, value]) => (
+  {rows.map(([call, expected, result, filled]) => (
     <div class="row">
-      <div class="label"><code>{call}</code><output data-expected={`${value}px`} /></div>
-      <div class="track" style={`--expected: ${value}`}><div class={`bar ${id}`} /></div>
+      <div class="label"><code>{call}</code><span class="result">{result}</span></div>
+      <div class="track" style={`--expected: ${expected}`}><div class="bar" style={`width: ${filled}%`} /></div>
     </div>
   ))}
+  <figcaption>measured in Chrome 159</figcaption>
 </figure>
 
 <style is:inline>
@@ -20,19 +21,8 @@ const rows = [
   .calls .row { margin-bottom: 12px; }
   .calls .label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; margin-bottom: 4px; }
   .calls .row code { background: none; padding: 0; white-space: nowrap; }
-  .calls output { font-weight: 700; }
+  .calls .result { font-weight: 700; }
   .calls .track { height: 18px; width: calc(var(--expected) / 96 * 100%); border: 2px dashed var(--soft); border-radius: 5px; }
   .calls .bar { height: 100%; background: #d9704a; border-radius: 3px; }
-  .calls .one { --value: --grow(24px); }
-  .calls .same { --value: --grow(--grow(24px)); }
+  .calls figcaption { margin-bottom: 12px; }
 </style>
-<script is:inline>
-  for (const row of document.querySelectorAll('.calls .row')) {
-    const bar = row.querySelector('.bar');
-    const out = row.querySelector('output');
-    const value = getComputedStyle(bar).getPropertyValue('--value').trim();
-    const known = /^[\d.]+px$/.test(value);
-    bar.style.width = known ? `${(parseFloat(value) / parseFloat(out.dataset.expected)) * 100}%` : '0';
-    out.textContent = known ? value : value ? 'not supported here' : `no value, should be ${out.dataset.expected}`;
-  }
-</script>
