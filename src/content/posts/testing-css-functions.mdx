@@ -4,6 +4,7 @@ date: 2026-12-30
 draft: true
 ---
 
+import Broken from '../../components/Broken.astro';
 import Grow from '../../components/Grow.astro';
 import Lines from '../../components/Lines.astro';
 import Machines from '../../components/Machines.astro';
@@ -19,15 +20,11 @@ import NestedCalls from '../../components/NestedCalls.astro';
 
 <Lines n={2} />
 
-## A wrong call gives no error
+## This is what happens
 
 <Lines n={2} />
 
-```css
-.card {
-  margin-left: --gorw(4px); /* a typo: the margin is 0px */
-}
-```
+<Broken />
 
 <Lines n={2} />
 
