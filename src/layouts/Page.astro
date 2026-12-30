@@ -1,6 +1,8 @@
 ---
-import '@fontsource-variable/figtree';
+import '../styles/font.css';
 import '../styles/global.css';
+// The text font is fetched with the page, so the first paint already has it (no flash of the fallback font).
+import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
 const { title, description, type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -11,6 +13,7 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
     <title>{full}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
