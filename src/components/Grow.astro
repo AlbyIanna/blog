@@ -4,13 +4,13 @@
 ---
 <figure class="grow">
   <button type="button">Grow</button>
-  <pre><code>{`@function --grow(--size <length>) returns <length> {
-  result: calc(var(--size) * 1.1);
-}
+  <pre><code><b class="key">@function</b> <b class="fn">--grow</b>(<b class="var">--size</b> <b class="type">&lt;length&gt;</b>) <b class="key">returns</b> <b class="type">&lt;length&gt;</b> {'{'}
+  <b class="prop">result</b>: <b class="fn">calc</b>(<b class="fn">var</b>(<b class="var">--size</b>) * <b class="num">1.1</b>);
+{'}'}
 
-button {
-  font-size: `}<mark>14px;</mark>{`
-}`}</code></pre>
+<b class="tag">button</b> {'{'}
+  <b class="prop">font-size</b>: <mark><b class="num">14px</b>;</mark>
+{'}'}</code></pre>
   <p role="status"></p>
 </figure>
 
@@ -25,7 +25,14 @@ button {
     background: #f2b08f; color: #17302f; cursor: pointer;
   }
   .grow pre { margin: 20px 0 0; }
-  .grow mark { background: #f9d5b5; color: inherit; border-radius: 4px; padding: 1px 4px; }
+  .grow mark { background: #fdeee0; color: inherit; border-radius: 4px; padding: 1px 4px; }
+  .grow code b { font-weight: inherit; }
+  .grow .key { color: #d73a49; }
+  .grow .fn { color: #0b6b70; }
+  .grow .var { color: #a04100; }
+  .grow .type, .grow .num, .grow .prop { color: #005cc5; }
+  .grow .tag { color: #22863a; }
+  .grow .com { color: #5a646d; }
   .grow p { margin: 10px 0 0; font-size: 15px; }
   .grow p:empty { display: none; }
   @media (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.25s ease-out; } }
@@ -53,8 +60,9 @@ button {
         return;
       }
       button.style.fontSize = value;
+      const before = size;
       size = next;
-      call.textContent = `${value}; /* ${size}px */`;
+      call.innerHTML = `<b class="fn">--grow</b>(<b class="num">${before}px</b>); <b class="com">/* ${size}px */</b>`;
     });
   }
 </script>
