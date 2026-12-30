@@ -4,6 +4,7 @@
 ---
 <figure class="grow">
   <div><button type="button">Grow</button></div>
+  <figcaption>press the button and it doubles its size</figcaption>
   <pre><code><b class="key">@function</b> <b class="fn">--grow</b>(<b class="var">--size</b> <b class="type">&lt;length&gt;</b>) <b class="key">returns</b> <b class="type">&lt;length&gt;</b> {'{'}
   <b class="prop">result</b>: <b class="fn">calc</b>(<b class="fn">var</b>(<b class="var">--size</b>) * <b class="num">2</b>);
 {'}'}
@@ -23,6 +24,7 @@
     background: #f2b08f; color: #17302f; cursor: pointer;
   }
   .grow button:active { font-size: --grow(24px); }
+  .grow figcaption { margin-top: 0; }
   .grow pre { margin: 20px 0 0; }
   .grow code b { font-weight: inherit; }
   .grow .key { color: #d73a49; }

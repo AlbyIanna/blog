@@ -6,31 +6,41 @@ draft: true
 
 import Broken from '../../components/Broken.astro';
 import Grow from '../../components/Grow.astro';
-import Lines from '../../components/Lines.astro';
 import NestedCalls from '../../components/NestedCalls.astro';
 import Terminal from '../../components/Terminal.astro';
 
-<Lines n={3} />
+The other day I read that Chrome and Safari [now support CSS functions](https://webkit.org/blog/18661/webkit-features-for-safari-27-3/). I thought: wow, that’s awesome! Imagine how many bugs I could create with this thing!
+
+Immediately after, another part of my brain – the responsible one, I guess – thought: we should add some tests.
+
+Yes, my responsible self thinks in the first person plural.
+
+And then I thought maybe someone has already made a library for this.
+
+Spoiler: someone did. It’s [**css-expect**](https://github.com/schalkneethling/css-expect) by [**schalkneethling**](https://github.com/schalkneethling). It does pretty much what I expected, but with some limits. Just to name two:
+
+- if you mistype the name of a function, a test can still pass;
+- it compares values as text, so `96px` and `1in` are different, even though they’re the same length.
+
+So we said fuck it, let’s build a library.
 
 ## CSS has functions now
 
-<Lines n={2} />
+With `@function` in a CSS file you can name your own functions and write whatever calculation you want inside. This one, for example, doubles the size of the button while you press it (you need a recent Chrome, or Safari 27.3):
 
 <Grow />
 
-<Lines n={2} />
+`--grow` takes a size and returns its double. While you press the button, `:active` sets its `font-size` to `--grow(24px)`, which is `48px`. All in CSS, no JavaScript. It’s wonderful, huh? Well, it’s okay. But what happens if your Claude Code, or whatever you use, is in a hurry and writes `--gorw` instead of `--grow`? Or, more likely, if you do something that looks perfectly fine, like calling a function inside another call: `--grow(--grow(24px))`?
 
 ## This is what happens
 
-<Lines n={2} />
-
 <Broken />
 
-<Lines n={2} />
+As you might have noticed, my friend, in Chrome the buttons shrink instead of growing. And there’s no error in the console to tell you why. Those calls give no value, but the `:active` rule still wins over the button’s `24px`. Left without a size, the button inherits the one of the text around it, which on this page is `17px`.
 
 ## So this is why I built a library
 
-<Lines n={2} />
+It’s called [**cascadest**](https://github.com/AlbyIanna/cascadest) and it’s made specifically to test CSS functions. It lets you write the call as you would in your CSS, runs it in a real browser and compares the result with what you expect. This, for example, is a test for `--grow`:
 
 ```ts
 import { expect, test } from 'vitest';
@@ -42,26 +52,32 @@ test('doubles a length', () => {
 });
 ```
 
-<Lines n={1} />
+With the typo, the test fails with:
 
 <Terminal />
 
-<Lines n={3} />
+This is the first limit I was talking about: here a mistyped name can’t pass.
+
+The first version opened Chrome with Playwright and ran the calls there. But Vitest can already run tests in a real browser, so I removed that part, and cascadest became just one more check for Vitest: `toComputeTo`. Playwright Test and Storybook came later.
+
+Then I had to make sure that wrong calls really fail. In an early version some of them passed by luck, so I put mistakes in the functions on purpose, to see if the tests noticed.
 
 ## I used it to find a bug in Chrome
 
-<Lines n={2} />
+Remember the second button, the one with `--grow(--grow(24px))`? That shouldn’t be an error, because in theory the CSS spec allows it. The inner call gives `48px`, so the outer one should give `96px`. In Chrome that call has no value. Using [**cascadest**](https://github.com/AlbyIanna/cascadest) to test it, I was able to find the problem: Chrome fails when a function’s argument calls the same function.
 
 <NestedCalls />
 
-<Lines n={3} />
+With two different functions, like `--half(--grow(24px))`, it works just fine.
+
+The bug was [already reported](https://issues.chromium.org/issues/514021797) in May by [Jane Ori](https://propjockey.io/). Safari [has fixed it](https://webkit.org/blog/18661/webkit-features-for-safari-27-3/), Chrome 159 hasn’t yet.
 
 ## Putting it on npm
 
-<Lines n={2} />
+cascadest is [on npm](https://www.npmjs.com/package/cascadest), with the MIT licence, and the code is on [GitHub](https://github.com/AlbyIanna/cascadest). It works with [Vitest](https://vitest.dev/), [Playwright Test](https://playwright.dev/) and [Storybook](https://storybook.js.org/).
 
 ```bash
 npm install -D cascadest
 ```
 
-<Lines n={3} />
+If you try it and something breaks, [open an issue](https://github.com/AlbyIanna/cascadest/issues). My responsible self will be happy.
