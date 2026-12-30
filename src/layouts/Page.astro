@@ -4,7 +4,8 @@ import '../styles/global.css';
 // The text font is fetched with the page, so the first paint already has it (no flash of the fallback font).
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
-const { title, description, type = 'website' } = Astro.props;
+// footer: the About page already links GitHub in its text, so it leaves the footer out.
+const { title, description, type = 'website', footer = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Iannaccone`;
 ---
@@ -30,8 +31,10 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
       <a href="/rss.xml">RSS</a>
     </nav>
     <main><slot /></main>
-    <footer class="wrap foot">
-      <a href="https://github.com/AlbyIanna">GitHub</a>
-    </footer>
+    {footer && (
+      <footer class="wrap foot">
+        <a href="https://github.com/AlbyIanna">GitHub</a>
+      </footer>
+    )}
   </body>
 </html>
