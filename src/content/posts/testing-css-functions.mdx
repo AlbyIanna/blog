@@ -1,0 +1,69 @@
+---
+title: Making an npm package to test CSS functions
+date: 2026-12-30
+draft: true
+---
+
+import Lines from '../../components/Lines.astro';
+import Machines from '../../components/Machines.astro';
+import NestedCalls from '../../components/NestedCalls.astro';
+
+<Lines n={3} />
+
+## CSS has functions now
+
+<Lines n={2} />
+
+```css
+@function --double(--value <length>) returns <length> {
+  result: calc(var(--value) * 2);
+}
+```
+
+<Lines n={2} />
+
+## A wrong call gives no error
+
+<Lines n={2} />
+
+```css
+.card {
+  margin-left: --duble(4px); /* a typo: the margin is 0px */
+}
+```
+
+<Lines n={2} />
+
+## A test in one line
+
+<Lines n={2} />
+
+```ts
+test('doubles a length', () => {
+  expect('--double(4px)').toComputeTo('8px');
+});
+```
+
+<Lines n={3} />
+
+## The bug it found in Chrome
+
+<Lines n={2} />
+
+<NestedCalls />
+
+<Lines n={2} />
+
+<Machines />
+
+<Lines n={3} />
+
+## Putting it on npm
+
+<Lines n={2} />
+
+```bash
+npm install -D cascadest
+```
+
+<Lines n={3} />
