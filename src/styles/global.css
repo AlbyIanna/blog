@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #10292b);
+  --ink: light-dark(#17302f, #eef6f4);
+  --soft: light-dark(#4b6564, #b3cbc8);
+  --link: light-dark(#13696a, #8fdcd4);
+  --panel: light-dark(#e3f3f1, #1a3b3d);
+  --line: light-dark(#c4dfdc, #2f5557);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 'Figtree Variable', system-ui, sans-serif;
+  overflow-x: clip;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #d9704a; outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 50px); font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 27px; font-weight: 750; margin: 48px 0 12px; }
+
+.wrap { width: min(100% - 40px, 720px); margin-inline: auto; }
+.top { display: flex; align-items: center; gap: 22px; padding-block: 18px; }
+.top a { color: inherit; text-decoration: none; padding-block: 8px; }
+.top a:hover { text-decoration: underline; }
+.top .name { font-weight: 800; margin-right: auto; }
+.foot { border-top: 1px solid var(--line); margin-top: 72px; padding-block: 24px 40px; color: var(--soft); }
+
+.hero svg { display: block; width: 100%; height: clamp(230px, 36vw, 430px); }
+.intro { font-size: 20px; margin: 12px 0 0; max-width: 34em; }
+
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts a { display: block; padding: 20px 22px; border-radius: 16px; background: var(--panel); color: inherit; text-decoration: none; }
+.posts strong { display: block; font-size: 23px; line-height: 1.2; color: var(--link); }
+.posts a:hover strong { text-decoration: underline; }
+.posts p { margin: 8px 0 0; }
+.meta { color: var(--soft); font-size: 15px; }
+.draft { margin-left: 6px; background: #f2b08f; color: #17302f; border-radius: 99px; padding: 2px 10px; font-size: 14px; font-weight: 650; }
+
+article .meta { margin: 12px 0 28px; }
+article img, article svg { max-width: 100%; height: auto; }
+code { font: 0.88em/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+:not(pre) > code { background: var(--panel); border-radius: 6px; padding: 2px 6px; }
+pre { overflow-x: auto; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: #f7fbfa !important; color: #17302f; margin: 20px 0; }
+pre code { overflow-wrap: normal; }
+figure { margin: 28px 0; }
+figcaption { color: var(--soft); font-size: 15px; margin-top: 10px; }

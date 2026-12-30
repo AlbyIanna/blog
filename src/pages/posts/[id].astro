@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { day, posts } from '../../posts';
+
+export const getStaticPaths = async () => (await posts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Page title={post.data.title} description={post.data.description} type="article">
+  <article class="wrap">
+    <h1 style="margin-top: 40px">{post.data.title}</h1>
+    <p class="meta">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{day(post.data.date)}</time>
+      {post.data.draft && <span class="draft">Draft</span>}
+    </p>
+    <Content />
+  </article>
+</Page>

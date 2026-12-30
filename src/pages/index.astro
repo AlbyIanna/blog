@@ -1,0 +1,32 @@
+---
+import Valley from '../components/Valley.astro';
+import Page from '../layouts/Page.astro';
+import { day, posts } from '../posts';
+
+const list = await posts();
+const description = 'Notes on my experiments with CSS, virtual reality and small tools.';
+---
+<Page title="Alberto Iannaccone" description={description}>
+  <div class="hero"><Valley /></div>
+  <div class="wrap">
+    <h1 style="margin-top: 32px">I build small experiments and write down what I find</h1>
+    <p class="intro">Mostly CSS, virtual reality and tools I need myself.</p>
+
+    <h2>Posts</h2>
+    {list.length === 0 && <p>The first one is on its way.</p>}
+    <ul class="posts">
+      {list.map(({ id, data }) => (
+        <li>
+          <a href={`/posts/${id}/`}>
+            <strong>{data.title}</strong>
+            {data.description && <p>{data.description}</p>}
+            <p class="meta">{day(data.date)} {data.draft && <span class="draft">Draft</span>}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h2>Things you can use</h2>
+    <p><a href="https://github.com/AlbyIanna/cascadest">cascadest</a>, a library for testing CSS custom functions. It works with Vitest, Playwright Test and Storybook.</p>
+  </div>
+</Page>

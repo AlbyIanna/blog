@@ -1,0 +1,13 @@
+---
+// Stands where text will go: <Lines n={3} />. Remove it once the text is written.
+const { n = 3 } = Astro.props;
+const widths = [100, 94, 97, 91, 98];
+---
+<div class="lines" role="img" aria-label="Text to write">
+  {Array.from({ length: n }, (_, i) => <span style={`width: ${i === n - 1 ? 55 : widths[i % 5]}%`} />)}
+</div>
+
+<style>
+  .lines { display: grid; gap: 13px; margin: 20px 0; }
+  .lines span { height: 12px; border-radius: 6px; background: var(--line); }
+</style>
