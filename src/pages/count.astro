@@ -1,0 +1,31 @@
+---
+// Not linked from anywhere: here I leave a browser of mine out of the visit count. The choice is kept in that browser.
+import Page from '../layouts/Page.astro';
+---
+<Page title="Visit count" noindex>
+  <div class="wrap">
+    <h1 style="margin-top: 40px">Visit count</h1>
+    <p class="intro" id="state">This needs JavaScript.</p>
+    <p><button type="button" id="toggle" hidden></button></p>
+    <p><a href="/">Back to the first page</a></p>
+  </div>
+</Page>
+
+<script is:inline>
+  {
+    const state = document.getElementById('state');
+    const toggle = document.getElementById('toggle');
+    const show = () => {
+      const out = localStorage.getItem('nocount') === '1';
+      state.textContent = out ? 'Visits from this browser are not counted.' : 'Visits from this browser are counted.';
+      toggle.textContent = out ? 'Count this browser again' : 'Don’t count this browser';
+      toggle.hidden = false;
+    };
+    toggle.addEventListener('click', () => {
+      if (localStorage.getItem('nocount') === '1') localStorage.removeItem('nocount');
+      else localStorage.setItem('nocount', '1');
+      show();
+    });
+    try { show(); } catch { state.textContent = 'This browser doesn’t let the site remember the choice.'; }
+  }
+</script>

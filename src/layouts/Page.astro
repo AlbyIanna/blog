@@ -6,10 +6,11 @@ import Icon from '../components/Icon.astro';
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
 // footer: the About page already links GitHub and LinkedIn in its text, so it leaves the footer out.
-const { title, description, type = 'website', footer = true, image, imageAlt } = Astro.props;
+const { title, description, type = 'website', footer = true, image, imageAlt, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Visits are counted by Cloudflare Web Analytics. This is the site's token there (Web Analytics > Manage site);
-// while it is empty nothing is counted. Only the real site counts, not previews or local builds.
+// while it is empty nothing is counted. Only the real site counts, not previews or local builds, and not a
+// browser that asked to be left out on the /count/ page or one driven by a program.
 const cloudflare = '22af6287209a455a934eec9e1c762a07';
 const count = cloudflare && process.env.CONTEXT === 'production';
 const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Iannaccone`;
@@ -21,6 +22,7 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
     <meta name="viewport" content="width=device-width" />
     <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
     <title>{full}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="Alberto Iannaccone" href="/rss.xml" />
@@ -51,6 +53,18 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
         <a href="https://www.linkedin.com/in/albyianna/" class="iconlink"><Icon name="linkedin" />LinkedIn</a>
       </footer>
     )}
-    {count && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflare })}></script>}
+    {count && (
+      <script is:inline define:vars={{ token: cloudflare }}>
+        let out = navigator.webdriver;
+        try { out ||= localStorage.getItem('nocount') === '1'; } catch {}
+        if (!out) {
+          const beacon = document.createElement('script');
+          beacon.defer = true;
+          beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          beacon.dataset.cfBeacon = JSON.stringify({ token });
+          document.body.append(beacon);
+        }
+      </script>
+    )}
   </body>
 </html>
