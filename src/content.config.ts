@@ -14,6 +14,8 @@ export const collections = {
       // the same picture moving, a GIF of 1440 × 605: it takes the still one's place on the site
       animation: image().optional(),
       imageAlt: z.string().optional(),
+      // what the post is about, for the RSS feed
+      topics: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
     }),
   }),

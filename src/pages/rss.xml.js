@@ -21,6 +21,7 @@ export const GET = async ({ site }) =>
       // the post's picture, above the summary, for the readers that show the item's content
       content: picture(data, site),
       pubDate: data.date,
+      categories: data.topics,
       link: `/posts/${id}/`,
     })),
   });
