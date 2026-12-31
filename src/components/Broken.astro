@@ -15,7 +15,7 @@
 
 <style is:inline>
   .broken .stage > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 76px; }
-  .broken .stage span { flex: 0 0 114px; }
+  .broken .stage span { flex: 0 0 114px; display: flex; align-items: center; min-height: 58px; }
   .broken .stage > div + div { margin-top: 16px; }
   .broken button {
     font-family: inherit; font-size: 24px; font-weight: 700; line-height: 1.2;
@@ -34,6 +34,7 @@
   @media (hover: none) {
     .broken button { transition: font-size 0s 0.5s; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .broken button:active { transition: none; }
+    .broken .simbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   }
   @media (hover: none) and (prefers-reduced-motion: no-preference) { .broken button { transition: font-size 0.1s ease-out 0.5s; } .broken button:active { transition: none; } }
 </style>
