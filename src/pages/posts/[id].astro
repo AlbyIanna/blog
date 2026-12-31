@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import PostPicture from '../../components/PostPicture.astro';
 import Page from '../../layouts/Page.astro';
 import { day, posts } from '../../posts';
 
@@ -8,13 +9,14 @@ export const getStaticPaths = async () => (await posts()).map((post) => ({ param
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Page title={post.data.title} description={post.data.description} type="article">
+<Page title={post.data.title} description={post.data.description} type="article" image={post.data.image} imageAlt={post.data.imageAlt}>
   <article class="wrap">
     <h1 style="margin-top: 40px">{post.data.title}</h1>
     <p class="meta">
       <time datetime={post.data.date.toISOString().slice(0, 10)}>{day(post.data.date)}</time>
       {post.data.draft && <span class="draft">Draft</span>}
     </p>
+    <PostPicture data={post.data} alt={post.data.imageAlt ?? ''} loading="eager" />
     <Content />
   </article>
 </Page>

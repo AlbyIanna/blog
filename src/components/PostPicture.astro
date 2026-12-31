@@ -1,0 +1,17 @@
+---
+// A post's preview picture: the animation when there is one, the still picture for who asks for less motion.
+import { Image } from 'astro:assets';
+
+const { data, alt, loading } = Astro.props;
+const { image, animation } = data;
+---
+{animation ? (
+  <picture class="postpic">
+    {image && <source media="(prefers-reduced-motion: reduce)" srcset={image.src} />}
+    <img src={animation.src} width={animation.width} height={animation.height} alt={alt} loading={loading} decoding="async" />
+  </picture>
+) : image && (
+  <picture class="postpic">
+    <Image src={image} alt={alt} loading={loading} widths={[400, 720, 1440]} sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+  </picture>
+)}
