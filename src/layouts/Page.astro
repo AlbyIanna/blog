@@ -5,7 +5,7 @@ import '../styles/global.css';
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
 // footer: the About page already links GitHub in its text, so it leaves the footer out.
-const { title, description, type = 'website', footer = true } = Astro.props;
+const { title, description, type = 'website', footer = true, image, imageAlt } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Iannaccone`;
 ---
@@ -23,6 +23,15 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
+    {image && (
+      <>
+        <meta property="og:image" content={new URL(image.src, Astro.site)} />
+        <meta property="og:image:width" content={image.width} />
+        <meta property="og:image:height" content={image.height} />
+        {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
   </head>
   <body>
     <nav class="wrap top" aria-label="Main">

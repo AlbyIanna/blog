@@ -27,11 +27,17 @@ A post is an `.mdx` file in `src/content/posts/`:
 ---
 title: The title of the post
 date: 2026-12-30
+image: ./images/my-post.png
+imageAlt: What the picture shows
 draft: true
 ---
 
 The text, in Markdown. Astro components can be imported and used here.
 ```
+
+`image` is the preview picture, 1200 × 630, in `src/content/posts/images/`.
+It shows in the list of posts and where the link is shared. It can be left
+out.
 
 With `draft: true` the post shows up in `npm run dev` and stays out of the
 build. Remove the line, or set it to `false`, to publish it.

@@ -8,7 +8,7 @@ export const getStaticPaths = async () => (await posts()).map((post) => ({ param
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Page title={post.data.title} description={post.data.description} type="article">
+<Page title={post.data.title} description={post.data.description} type="article" image={post.data.image} imageAlt={post.data.imageAlt}>
   <article class="wrap">
     <h1 style="margin-top: 40px">{post.data.title}</h1>
     <p class="meta">
