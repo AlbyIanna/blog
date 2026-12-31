@@ -1,46 +1,44 @@
 # blog
 
-**Status:** exploring <!-- exploring | working | abandoned | promoted -->
-**Started:** 2026-12-30
+The source of my blog: https://blog.albyianna.dev
 
-## What is this?
+I write there about the things I build and what I learn on the way.
 
-Alberto's blog, in English, about the experiments: a static site made with
-[Astro](https://astro.build/). It has a first page with the posts, a page for
-each post, an about page and an RSS feed. It is online at
-https://blog.albyianna.dev (Netlify).
+It is a static site made with [Astro](https://astro.build/): a first page
+with the list of posts, a page for each post, an about page with a contact
+form, and an [RSS feed](https://blog.albyianna.dev/rss.xml).
 
-## Question / hypothesis
-
-What is the smallest site worth publishing a first post on?
-
-## How to run
+## Run it
 
 Node 22.23.4 or later.
 
 ```bash
 npm install
-npm run dev                  # drafts included
-npm run build                # what would go online: drafts left out
-DRAFTS=1 npm run onepage     # dist/onepage.html, the whole site in one file, to show a preview
+npm run dev      # local server, drafts included
+npm run build    # the site as it goes online, in dist/
+npm run preview  # serve dist/ locally
 ```
 
-A post is an `.mdx` file in `src/content/posts/`. With `draft: true` it stays
-out of the build. `<Lines n={3} />` stands where text is still to be written.
+## Write a post
 
-## Local state
+A post is an `.mdx` file in `src/content/posts/`:
 
-- The domain, `albyianna.dev`, is on Porkbun; the blog lives at `blog.albyianna.dev`. `site` in `astro.config.mjs` holds it,
-  for the feed and the canonical links.
+```mdx
+---
+title: The title of the post
+date: 2026-12-30
+draft: true
+---
 
-## Bricks
+The text, in Markdown. Astro components can be imported and used here.
+```
 
-- Took: _none: the catalog has nothing for static sites_
-- Gave back: _none yet_
+With `draft: true` the post shows up in `npm run dev` and stays out of the
+build. Remove the line, or set it to `false`, to publish it.
 
-## Findings
+## Publish
 
-- The styles that use `@function` are `is:inline`, so no build step touches them.
-- 2026-12-30, Chrome 159 on Linux: `--plus-one(--plus-one(1))` has no value. With
-  a second parameter, or with a copy of the function under another name for the
-  outer call, the result is 3.
+Netlify builds the `main` branch and puts it online, so a push to `main` is
+a release. A pull request gets its own preview address.
+
+The contact form on the about page uses Netlify Forms.
