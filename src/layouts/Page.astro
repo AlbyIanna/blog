@@ -9,7 +9,7 @@ const { title, description, type = 'website', footer = true, image, imageAlt } =
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Visits are counted by Cloudflare Web Analytics. This is the site's token there (Web Analytics > Manage site);
 // while it is empty nothing is counted. Only the real site counts, not previews or local builds.
-const cloudflare = '';
+const cloudflare = '22af6287209a455a934eec9e1c762a07';
 const count = cloudflare && process.env.CONTEXT === 'production';
 const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Iannaccone`;
 ---
