@@ -7,11 +7,10 @@ import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-norma
 // footer: the About page already links GitHub and LinkedIn in its text, so it leaves the footer out.
 const { title, description, type = 'website', footer = true, image, imageAlt } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Visits are counted by GoatCounter, without cookies. This is the address of the GoatCounter server
-// (https://<host>, no slash at the end); while it is empty nothing is counted.
-// Only the real site counts, not previews or local builds.
-const goatcounter = '';
-const count = goatcounter && process.env.CONTEXT === 'production';
+// Visits are counted by Cloudflare Web Analytics. This is the site's token there (Web Analytics > Manage site);
+// while it is empty nothing is counted. Only the real site counts, not previews or local builds.
+const cloudflare = '';
+const count = cloudflare && process.env.CONTEXT === 'production';
 const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Iannaccone`;
 ---
 <!doctype html>
@@ -37,7 +36,6 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
         <meta name="twitter:card" content="summary_large_image" />
       </>
     )}
-    {count && <script is:inline data-goatcounter={`${goatcounter}/count`} async src={`${goatcounter}/count.js`}></script>}
   </head>
   <body>
     <nav class="wrap top" aria-label="Main">
@@ -52,5 +50,6 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
         <a href="https://www.linkedin.com/in/albyianna/">LinkedIn</a>
       </footer>
     )}
+    {count && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflare })}></script>}
   </body>
 </html>
