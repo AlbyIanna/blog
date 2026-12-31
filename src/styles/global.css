@@ -33,6 +33,9 @@ h2 { font-size: 27px; font-weight: 750; margin: 48px 0 12px; }
 .top .rss { display: inline-flex; align-items: baseline; gap: 6px; }
 /* 48px. On a narrow screen the name takes two lines beside About and RSS, and shrinks so that the surname fits */
 .top .name { flex: 1 1 0; min-width: 0; font-size: clamp(24px, calc((100vw - 198px) / 5.5), 48px); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; padding-bottom: 6px; text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.14em; }
+/* A link with an icon before its text: the icon stays with the first word and stands on the baseline */
+.iconlink { white-space: nowrap; }
+.iconlink .icon { width: 0.82em; height: 0.82em; margin-right: 0.3em; }
 .foot { display: flex; gap: 22px; border-top: 1px solid var(--line); margin-top: 72px; padding-block: 24px 40px; color: var(--soft); }
 
 .intro { font-size: 20px; margin: 12px 0 0; max-width: 34em; }

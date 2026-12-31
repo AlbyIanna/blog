@@ -1,6 +1,7 @@
 ---
 import '../styles/font.css';
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 // The text font is fetched with the page, so the first paint already has it (no flash of the fallback font).
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
@@ -46,8 +47,8 @@ const full = title === 'Alberto Iannaccone' ? title : `${title} · Alberto Ianna
     <main><slot /></main>
     {footer && (
       <footer class="wrap foot">
-        <a href="https://github.com/AlbyIanna">GitHub</a>
-        <a href="https://www.linkedin.com/in/albyianna/">LinkedIn</a>
+        <a href="https://github.com/AlbyIanna" class="iconlink"><Icon name="github" />GitHub</a>
+        <a href="https://www.linkedin.com/in/albyianna/" class="iconlink"><Icon name="linkedin" />LinkedIn</a>
       </footer>
     )}
     {count && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflare })}></script>}
