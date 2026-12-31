@@ -26,8 +26,8 @@
     padding: 0.6em 1.1em; border: 0; border-radius: 0.6em;
     background: #f2b08f; color: #17302f; cursor: pointer;
   }
-  .grow button:active { font-size: --grow(24px); }
-  .grow[data-sim] button:active { font-size: 48px; }
+  .grow button:is(:active, .pressed) { font-size: --grow(24px); }
+  .grow[data-sim] button:is(:active, .pressed) { font-size: 48px; }
   .grow[data-sim] .stage { height: 132px; }
   .grow figcaption { margin-top: 0; }
   .grow pre { margin: 20px 0 0; }
@@ -38,19 +38,26 @@
   .grow .type, .grow .num, .grow .prop { color: #005cc5; }
   .grow .tag { color: #22863a; }
   @media (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.1s ease-out; } }
-  /* On a touch screen a tap is over in a moment, so the pressed size shows at once and stays for half a second. */
   @media (hover: none) {
-    .grow button { transition: font-size 0s 0.5s; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-    .grow button:active { transition: none; }
+    .grow button { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .grow .simbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   }
-  @media (hover: none) and (prefers-reduced-motion: no-preference) { .grow button { transition: font-size 0.1s ease-out 0.5s; } .grow button:active { transition: none; } }
 </style>
 <script is:inline>
   {
     // --grow(2px) is 4px where CSS functions work; elsewhere the call stays as written.
-    // Safari on iPhone applies :active on a tap only when the page listens for touches.
-    document.addEventListener('touchstart', () => {}, { passive: true });
+    // A tap is over before the button has grown, so on a touch screen it stays pressed for at least 0.6s, time to
+    // grow and be seen. The listener is also what makes Safari on iPhone apply :active on a tap.
+    document.addEventListener('touchstart', (event) => {
+      const button = event.target.closest?.('.grow button, .broken button');
+      if (!button) return;
+      const start = Date.now();
+      clearTimeout(button.release);
+      button.classList.add('pressed');
+      const up = () => { button.release = setTimeout(() => button.classList.remove('pressed'), 600 - (Date.now() - start)); };
+      button.addEventListener('touchend', up, { once: true });
+      button.addEventListener('touchcancel', up, { once: true });
+    }, { passive: true });
     const figure = document.currentScript.previousElementSibling.previousElementSibling;
     const probe = figure.appendChild(document.createElement('i'));
     probe.style.setProperty('--probe', '--grow(2px)');
